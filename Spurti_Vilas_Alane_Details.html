@@ -34,9 +34,22 @@ h3.section-title{font-size:19px;color:#173c7c;margin:5px 0 14px}
 .viewonly{font-size:11px;color:#66758a;background:#eef2f7;padding:7px 9px;border-radius:8px;white-space:nowrap}
 .footer{background:#f7f9fd;border-top:1px solid var(--line);padding:17px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
 @media(max-width:600px){.hero{padding:17px;gap:13px}.avatar{width:88px;height:108px}.hero h2{font-size:18px}.content{padding:15px}.grid{grid-template-columns:1fr}.doc{flex-wrap:wrap}.doc a{margin-left:auto}.topbar h1{font-size:19px}}
+
+.top-navigation{max-width:900px;margin:14px auto 0;padding:0 14px;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.top-navigation a{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:14px}
+.top-navigation .home-link{background:#eaf0ff;color:#1746a2;border:1px solid #cbd8f5}
+.top-navigation .center-link{background:#1746a2;color:#fff}
+.photo-fallback{width:118px;height:138px;flex:none;border:4px solid #fff;border-radius:16px;background:#eaf0fa;color:#1746a2;display:none;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:12px;font-weight:bold}
+@media(max-width:600px){.top-navigation a{flex:1 1 100%}.photo-fallback{width:88px;height:108px}}
 </style>
 </head>
 <body>
+
+<nav class="top-navigation" aria-label="मुख्य नेव्हिगेशन">
+  <a class="home-link" href="https://dipakcsccenter.com/">⌂ Home</a>
+  <a class="center-link" href="https://dipakcsccenter.com/">Dipak CSC Center वर वापस जा</a>
+</nav>
+
 <header class="topbar">
   <h1>Dipak CSC Center</h1>
   <p>Customer Document & Service Access Portal</p>
@@ -55,7 +68,7 @@ h3.section-title{font-size:19px;color:#173c7c;margin:5px 0 14px}
 
   <section class="profile">
     <div class="hero">
-      <img class="avatar" id="customerPhoto" src="Spurti Photo.jpg" alt="Spurti Vilas Alane">
+      <img class="avatar" id="customerPhoto" src="Spurti_Photo.jpeg" alt="Spurti Vilas Alane"><div class="photo-fallback" id="photoFallback">Spurti<br>Photo</div>
       <div>
         <span class="pill">✓ CSC CUSTOMER</span>
         <h2>Spurti Vilas Alane</h2>
@@ -127,10 +140,20 @@ h3.section-title{font-size:19px;color:#173c7c;margin:5px 0 14px}
 </main>
 
 <script>
-// Spurti यांचा JPG फोटो documents folder मध्ये "Spurti Photo.jpg" नावाने ठेवा.
-// फोटो फाईल न सापडल्यास फोटोची जागा लपवली जाईल.
+// JPG फोटो documents/Spurti Photo.jpg येथे ठेवा.
+// documents फोल्डरमध्ये नसेल तर HTML फाईलच्या त्याच फोल्डरमध्येही शोधतो.
 const photo = document.getElementById("customerPhoto");
-photo.onerror = () => { photo.style.display = "none"; };
+const photoFallback = document.getElementById("photoFallback");
+let triedRootPhoto = false;
+photo.onerror = () => {
+  if (!triedRootPhoto) {
+    triedRootPhoto = true;
+    photo.src = "Spurti Photo.jpg";
+  } else {
+    photo.style.display = "none";
+    photoFallback.style.display = "flex";
+  }
+};
 
 // 2) WhatsApp वर आधीच तयार केलेला संदेश उघडतो; Send वापरकर्त्याने दाबायचे आहे.
 const message = "नमस्कार Spurti, Dipak CSC Center कडून तुम्हाला तुमची माहिती पाहण्याचा आणि निवडक कागदपत्रे डाउनलोड करण्याचा प्रवेश दिला आहे. परवानगी 11 डिसेंबर 2026 रोजी रात्री 11:59 पर्यंत वैध आहे. फक्त Swadhar Yojana Form आणि BSc FY Marksheet डाउनलोड करा. इतर कागदपत्रे डाउनलोड करण्याची परवानगी नाही. कृपया लिंक कोणासोबतही शेअर करू नका. धन्यवाद — Dipak CSC Center.";
